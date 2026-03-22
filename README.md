@@ -84,11 +84,11 @@ npm install
 ```
 
 #### 3. **Run a minimal server for testing (no database required)**
-Use the provided test reusable code `REUSABLE_CODE=123123123` to skip DB validation and write results to a local file.
+Use the provided test reusable code `REUSABLE_CODE=123123123` to skip DB validation and write results to a local file. For a full flow test without calling OpenAI, omit `OPENAI_API_KEY`; the app will use its built-in fake response, or you can override it with `FAKE_LLM_RESPONSE`.
 
 ```bash
 REUSABLE_CODE=123123123 \
-OPENAI_API_KEY=sk-your_key \
+FAKE_LLM_RESPONSE="This is a fake TRI-CA response for local testing." \
 RESULTS_FILE=/tmp/results.txt \
 node app.js
 ```
@@ -166,6 +166,7 @@ PORT=3030  # Optional: defaults to 3030
 - `REDIRECT_URL`: URL to redirect participants after completion (used to redirect users back to the referrer site ,e.g. Prolific).
 - `OPENAI_TOKEN_LIMIT`: Maximum tokens for OpenAI responses (default is 1000).
 - `OPENAI_MODEL`: OpenAI model to use (default `gpt-4o`).
+- `FAKE_LLM_RESPONSE`: Fixed assistant reply used when `OPENAI_API_KEY` is not set. If no API key is provided, this variable is required.
 - `RESULTS_PGTABLE`: PostgreSQL table name for results storage (default `tri_ca_results`).
 - `CODES_PGTABLE`: PostgreSQL table name for participant codes (default `tri_ca_codes`).
 - `SESSION_SECRET`: Secret used to sign session cookies. If omitted, the server generates a secure random secret at startup.
@@ -187,7 +188,7 @@ COMPLETE_CODE=testcompletecode1 \
 node app.js
 
 # Minimal launch .Uses defaults, data collection is added to /tmp/results.txt as clear text(no base64 encoding). Also, for testing, the code "123123123" skips database validation.
-REUSABLE_CODE=123123123 OPENAI_API_KEY=sk-your_key RESULTS_FILE=/tmp/results.txt node app.js
+REUSABLE_CODE=123123123 FAKE_LLM_RESPONSE="This is a fake TRI-CA response for local testing." RESULTS_FILE=/tmp/results.txt node app.js
 
 # Access at: http://localhost:8080 (or your specified PORT)
 ```

@@ -41,12 +41,19 @@ const POST_RESPONSE_TYPES = {
     POST_QUESTIONNAIRE: 'post_questionnaire'
 };
 
-const openai = new OpenAIApi({
+const openai = config.apiKey ? new OpenAIApi({
     apiKey: config.apiKey
-});
+}) : null;
 
 // use whatever llm model you want here
 async function getLLMResponse(conversation) {
+    if (!config.apiKey) {
+        if (!config.fakeLlmResponse) {
+            throw new Error('Missing LLM configuration: set OPENAI_API_KEY for real responses or FAKE_LLM_RESPONSE for local testing.');
+        }
+        return config.fakeLlmResponse;
+    }
+
     const chatCompletion = await openai.chat.completions.create({
         messages: conversation,
         model: config.apiModel,
@@ -317,7 +324,7 @@ app.post('/chat-api', async (req, res) => {
         res.send(apiReply);
     } catch (error) {
         console.error(error);
-        res.status(500).json({ error: 'Error processing request' });
+        res.status(500).json({ error: error.message });
     }
 });
 
@@ -401,4 +408,3 @@ app.get('/', [
 
 const port = process.env.PORT || 3030;
 app.listen(port, () => console.log(`Server running on port ${port}`));
-

@@ -9,6 +9,7 @@ config.redirect_url = process.env['REDIRECT_URL'];
 
 // openai
 config.apiKey = process.env['OPENAI_API_KEY'];
+config.fakeLlmResponse = process.env['FAKE_LLM_RESPONSE'] || "This is a fake TRI-CA response for local testing.";
 config.apiTokenLimit = parseInt(process.env["OPENAI_TOKEN_LIMIT"] || "1000");
 config.apiModel = process.env['OPENAI_MODEL'] || "gpt-4o";
 
