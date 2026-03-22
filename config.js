@@ -14,8 +14,8 @@ config.apiModel = process.env['OPENAI_MODEL'] || "gpt-4o";
 
 // postgres
 config.connectionString = process.env['DATABASE_URL'];
-config.resultsTable = process.env['RESULTS_PGTABLE'] || "human_ai_interactions_lab_results";
-config.codesTable = process.env['CODES_PGTABLE'] || "human_ai_interactions_lab_codes";
+config.resultsTable = process.env['RESULTS_PGTABLE'] || "tri_ca_results";
+config.codesTable = process.env['CODES_PGTABLE'] || "tri_ca_codes";
 
 
 // save results

@@ -1,8 +1,8 @@
-# Experimental Research Platform for Human-AI Interaction Studies
+# TRI-CA: Trials in Conversational Agents
 
 ## Purpose & Functinality
 
-This platform is a comprehensive web-based experimental research system designed for conducting controlled studies on human-AI interactions. 
+TRI-CA is a comprehensive web-based experimental research system designed for conducting controlled studies on human-AI interactions. 
 It enables researchers to conduct rigorous experimental studies examining how humans interact with AI systems under controlled conditions.
 It supports multi-stage experimental designs with randomized treatment groups, ensuring robust data collection for academic research.
 Built with Node.js and Express, it provides a complete experimental workflow from participant onboarding, going through a random treatment group's specific configuration, and ends with data collection.
@@ -166,8 +166,8 @@ PORT=3030  # Optional: defaults to 3030
 - `REDIRECT_URL`: URL to redirect participants after completion (used to redirect users back to the referrer site ,e.g. Prolific).
 - `OPENAI_TOKEN_LIMIT`: Maximum tokens for OpenAI responses (default is 1000).
 - `OPENAI_MODEL`: OpenAI model to use (default `gpt-4o`).
-- `RESULTS_PGTABLE`: PostgreSQL table name for results storage (default `human_ai_interactions_lab_results`).
-- `CODES_PGTABLE`: PostgreSQL table name for participant codes (default `human_ai_interactions_lab_codes`).
+- `RESULTS_PGTABLE`: PostgreSQL table name for results storage (default `tri_ca_results`).
+- `CODES_PGTABLE`: PostgreSQL table name for participant codes (default `tri_ca_codes`).
 - `SESSION_SECRET`: Secret used to sign session cookies. If omitted, the server generates a secure random secret at startup.
 
 
@@ -555,8 +555,8 @@ If you use this platform in academic work, please cite the associated publicatio
 ### Preferred citation
 
 ```bibtex
-@misc{human_ai_interaction_platform,
-  title        = {Experimental Research Platform for Human-AI Interaction Studies},
+@misc{tri_ca_platform,
+  title        = {TRI-CA: Trials in Conversational Agents},
   author       = {Contributors},
   year         = {2026},
   howpublished = {GitHub repository},
@@ -565,4 +565,3 @@ If you use this platform in academic work, please cite the associated publicatio
 ```
 
 If/when a formal paper (or preprint/DOI) is available, replace the BibTeX entry above with the official citation.
-

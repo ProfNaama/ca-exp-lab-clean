@@ -1,4 +1,5 @@
 {
+  "name": "tri-ca-node-server",
   "main": "app.js",
   "scripts": {
     "start": "node app.js"
